@@ -105,7 +105,18 @@ button{
 #counterScreen{
     display:none;
 }
+.categoryHeader{
+    background:#d9eaf7;
+    padding:10px;
+    margin-top:8px;
+    border-radius:6px;
+    font-weight:bold;
+    cursor:pointer;
+}
 
+.categoryBody{
+    display:none;
+}
 </style>
 </head>
 
@@ -203,47 +214,79 @@ function createProducts(){
 
     list.innerHTML = "";
 
-    products.forEach(product=>{
+    for(const category in categories){
 
-        quantities[product]=0;
-
-        const row =
+        const header =
             document.createElement("div");
 
-        row.className = "row";
+        header.className = "categoryHeader";
 
-        row.innerHTML = `
+        header.innerHTML = "▶ " + category;
 
-            <div class="name">${product}</div>
+        const body =
+            document.createElement("div");
 
-            <div class="counter">
+        body.className = "categoryBody";
 
-                <button
-                    class="minus"
-                    onclick="changeQty('${product}',-1)">
-                    -
-                </button>
+        header.onclick = function(){
 
-                <div
-                    class="value"
-                    id="qty_${product}">
-                    0
+            if(body.style.display === "block"){
+
+                body.style.display = "none";
+                header.innerHTML = "▶ " + category;
+
+            }else{
+
+                body.style.display = "block";
+                header.innerHTML = "▼ " + category;
+            }
+        };
+
+        categories[category].forEach(product=>{
+
+            quantities[product] = 0;
+
+            const row =
+                document.createElement("div");
+
+            row.className = "row";
+
+            row.innerHTML = `
+
+                <div class="name">${product}</div>
+
+                <div class="counter">
+
+                    <button
+                        class="minus"
+                        onclick="changeQty('${product}',-1)">
+                        -
+                    </button>
+
+                    <div
+                        class="value"
+                        id="qty_${product}">
+                        0
+                    </div>
+
+                    <button
+                        class="plus"
+                        onclick="changeQty('${product}',1)">
+                        +
+                    </button>
+
                 </div>
 
-                <button
-                    class="plus"
-                    onclick="changeQty('${product}',1)">
-                    +
-                </button>
+            `;
 
-            </div>
+            body.appendChild(row);
 
-        `;
+        });
 
-        list.appendChild(row);
+        list.appendChild(header);
+        list.appendChild(body);
 
-    });
-
+    }
 }
 
 function changeQty(product,diff){
