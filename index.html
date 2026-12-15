@@ -276,12 +276,14 @@ function exportCSV(){
 
     }
 
+    const bom = "\uFEFF";
+
     const blob =
         new Blob(
-            [csv],
+            [bom + csv],
             {type:"text/csv;charset=utf-8;"}
         );
-
+    
     const link =
         document.createElement("a");
 
